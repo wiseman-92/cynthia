@@ -252,51 +252,79 @@ function CelebrationPage({ onNavigateHome }) {
           <p className="hero-description">
             Graceful in spirit, radiant in presence, and unforgettable in every way.
           </p>
-Use code with caution.
-Meet the people celebrating you ↓
-Letters from the family
-A little love from
-your whole world.
+          <a className="text-link" href="#family">Meet the people celebrating you <span>↓</span></a>
+        </div>
+      </section>
 
+      <section className="family-section" id="family">
+        <div className="section-heading">
+          <p>Letters from the family</p>
+          <h2>A little love from<br />your whole world.</h2>
+        </div>
+        <div className="family-grid">
+          {familyWishes.map((person, index) => (
+            <article className="wish-card" key={person.name}>
+              <div className="wish-card-image">
+                <span className="wish-initial" aria-hidden="true">{person.name.charAt(0)}</span>
+                <span className="wish-number">0{index + 1}</span>
+              </div>
+              <div className="wish-card-copy">
+                <p className="wish-role">{person.role}</p>
+                <h3>{person.name}</h3>
+                <p>{person.message}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-{familyWishes.map((person, index) => (
+      <section className="about-section" id="about">
+        <div className="about-photo">
+          <img src={`${import.meta.env.BASE_URL}optimized/172.webp`} alt="Cynthia" loading="lazy" />
+        </div>
+        <div className="about-copy">
+          <p className="kicker">The birthday girl</p>
+          <h2>A beautiful soul,<br />in her own light.</h2>
+          <p>
+            Cynthia brings warmth wherever she goes. She is thoughtful, resilient,
+            endlessly loving, and full of quiet brilliance. At 22, may she walk boldly
+            toward every opportunity and remain surrounded by the love she gives so freely.
+          </p>
+          <div className="about-stats">
+            <div><strong>22</strong><span>Wonderful years</span></div>
+            <div><strong>∞</strong><span>Reasons to smile</span></div>
+            <div><strong>1</strong><span>Unforgettable you</span></div>
+          </div>
+        </div>
+      </section>
 
+      <section className="album-entry">
+        <div className="album-entry-copy">
+          <p>Open the collection</p>
+          <h2>The Cynthia<br />memory album</h2>
+          <a className="album-open-link" href={photoAlbumUrl} target="_blank" rel="noreferrer" aria-label="Open Photo Album">
+            Photo Album <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
-{person.name.charAt(0)}
-0{index + 1}
-
-{person.role}
-{person.name}
-{person.message}
-))}
-<img src={${import.meta.env.BASE_URL}optimized/172.webp} alt="Cynthia" loading="lazy" />
-
-The birthday girl
-A beautiful soul,
-in her own light.
-Cynthia brings warmth wherever she goes. She is thoughtful, resilient,
-endlessly loving, and full of quiet brilliance. At 22, may she walk boldly
-toward every opportunity and remain surrounded by the love she gives so freely.
-22Wonderful years
-∞Reasons to smile
-1Unforgettable you
-
-Open the collection
-The Cynthia
-memory album
-
-Photo Album →
-
-)
+      <MusicFeature />
+      <Footer onNavigateHome={onNavigateHome} />
+    </main>
+  )
 }
-function Footer({ onNavigateHome }) {
-return (
 
-C
-With love, from the
-Birgen Family
-Happy Birthday, Cynthia ♡
-)
+function Footer({ onNavigateHome }) {
+  return (
+    <footer className="site-footer">
+      <button type="button" onClick={onNavigateHome} className="footer-monogram" aria-label="Back to top">C</button>
+      <div>
+        <p>With love, from the</p>
+        <strong>Birgen Family</strong>
+      </div>
+      <p className="footer-wish">Happy Birthday, Cynthia ♡</p>
+    </footer>
+  )
 }
 function App() {
   const [entered, setEntered] = useState(false)
