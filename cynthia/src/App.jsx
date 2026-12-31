@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import './App.css'
 
-const photoAlbumUrl = 'https://drive.google.com/drive/folders/1FveDa3xfkgkC24PVEVULWO90DcCwwsjE?usp=drive_link'
+const photoAlbumUrl = 'https://drive.google.com/drive/folders/1yxCOQO-BlmybSzdGCa-4D5W_eXQg510k?usp=drive_link'
 const astonishAudioUrl = 'https://drive.google.com/drive/folders/1FveDa3xfkgkC24PVEVULWO90DcCwwsjE?usp=drive_link'
 
 const familyWishes = [
