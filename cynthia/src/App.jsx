@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import './App.css'
 
-const photoAlbumUrl = 'https://drive.google.com/drive/folders/1yxCOQO-BlmybSzdGCa-4D5W_eXQg510k?usp=drive_link'
-const astonishAudioUrl = 'https://drive.google.com/drive/folders/1FveDa3xfkgkC24PVEVULWO90DcCwwsjE?usp=drive_link'
+const photoAlbumUrl = 'https://google.com'
+const astonishAudioUrl = 'https://google.com'
 
 const familyWishes = [
   {
@@ -120,7 +120,7 @@ function CandleScene({ onEnter }) {
       </header>
       <audio
         ref={audioRef}
-        src="/optimized/birthday-song.mp3"
+        src={`${import.meta.env.BASE_URL}optimized/birthday-song.mp3`}
         preload="auto"
         autoPlay
         onLoadedMetadata={checkSongDuration}
@@ -145,7 +145,7 @@ function CandleScene({ onEnter }) {
         <p className="scene-subtitle" aria-live="polite" key={lyricIndex}>{lyrics[lyricIndex].text}</p>
 
         <div className={`real-cake ${candlesLit ? 'candles-lit' : 'candles-out'}`} aria-label={candlesLit ? 'Birthday cake with lit candles' : 'Birthday cake with candles blown out'}>
-          <img src="/optimized/birthday-cake.webp" alt="A celebration cake" />
+          <img src={`${import.meta.env.BASE_URL}optimized/birthday-cake.webp`} alt="A celebration cake" />
           <div className="cake-age">22</div>
           <div className="candle-row" aria-hidden="true">
             {[0, 1, 2].map((candle) => (
@@ -172,7 +172,7 @@ function CandleScene({ onEnter }) {
         </button>
         {(musicError || musicWarning) && <p className="music-error" role="status">{musicError || musicWarning}</p>}
         <p className="music-credit">
-          “Happy Birthday to You Birthday Song” · Serge Quadrado · <a href="https://www.jamendo.com/album/410343" target="_blank" rel="noreferrer">Source</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>
+          “Happy Birthday to You Birthday Song” · Serge Quadrado · <a href="https://jamendo.com" target="_blank" rel="noreferrer">Source</a> · <a href="https://creativecommons.org" target="_blank" rel="noreferrer">CC BY 3.0</a>
         </p>
       </section>
       <footer className="scene-footer">
@@ -244,7 +244,7 @@ function CelebrationPage({ onNavigateHome }) {
 
       <section className="birthday-hero" id="top">
         <div className="hero-photo">
-          <img src="/optimized/171.webp" alt="Cynthia celebrating" fetchPriority="high" />
+          <img src={`${import.meta.env.BASE_URL}optimized/171.webp`} alt="Cynthia celebrating" fetchPriority="high" />
         </div>
         <div className="birthday-hero-copy">
           <p className="kicker">The 22nd birthday edition</p>
@@ -252,88 +252,57 @@ function CelebrationPage({ onNavigateHome }) {
           <p className="hero-description">
             Graceful in spirit, radiant in presence, and unforgettable in every way.
           </p>
-          <a className="text-link" href="#family">Meet the people celebrating you <span>↓</span></a>
-        </div>
-      </section>
+Use code with caution.
+Meet the people celebrating you ↓
+Letters from the family
+A little love from
+your whole world.
 
-      <section className="family-section" id="family">
-        <div className="section-heading">
-          <p>Letters from the family</p>
-          <h2>A little love from<br />your whole world.</h2>
-        </div>
-        <div className="family-grid">
-          {familyWishes.map((person, index) => (
-            <article className="wish-card" key={person.name}>
-              <div className="wish-card-image">
-                <span className="wish-initial" aria-hidden="true">{person.name.charAt(0)}</span>
-                <span className="wish-number">0{index + 1}</span>
-              </div>
-              <div className="wish-card-copy">
-                <p className="wish-role">{person.role}</p>
-                <h3>{person.name}</h3>
-                <p>{person.message}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      <section className="about-section" id="about">
-        <div className="about-photo">
-          <img src="/optimized/172.webp" alt="Cynthia" loading="lazy" />
-        </div>
-        <div className="about-copy">
-          <p className="kicker">The birthday girl</p>
-          <h2>A beautiful soul,<br />in her own light.</h2>
-          <p>
-            Cynthia brings warmth wherever she goes. She is thoughtful, resilient,
-            endlessly loving, and full of quiet brilliance. At 22, may she walk boldly
-            toward every opportunity and remain surrounded by the love she gives so freely.
-          </p>
-          <div className="about-stats">
-            <div><strong>22</strong><span>Wonderful years</span></div>
-            <div><strong>∞</strong><span>Reasons to smile</span></div>
-            <div><strong>1</strong><span>Unforgettable you</span></div>
-          </div>
-        </div>
-      </section>
+{familyWishes.map((person, index) => (
 
-      <section className="album-entry">
-        <div className="album-entry-copy">
-          <p>Open the collection</p>
-          <h2>The Cynthia<br />memory album</h2>
-          <a className="album-open-link" href={photoAlbumUrl} target="_blank" rel="noreferrer" aria-label="Open Photo Album">
-            Photo Album <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
 
-      <MusicFeature />
-      <Footer onNavigateHome={onNavigateHome} />
-    </main>
-  )
+{person.name.charAt(0)}
+0{index + 1}
+
+{person.role}
+{person.name}
+{person.message}
+))}
+<img src={${import.meta.env.BASE_URL}optimized/172.webp} alt="Cynthia" loading="lazy" />
+
+The birthday girl
+A beautiful soul,
+in her own light.
+Cynthia brings warmth wherever she goes. She is thoughtful, resilient,
+endlessly loving, and full of quiet brilliance. At 22, may she walk boldly
+toward every opportunity and remain surrounded by the love she gives so freely.
+22Wonderful years
+∞Reasons to smile
+1Unforgettable you
+
+Open the collection
+The Cynthia
+memory album
+
+Photo Album →
+
+)
 }
-
 function Footer({ onNavigateHome }) {
-  return (
-    <footer className="site-footer">
-      <button type="button" onClick={onNavigateHome} className="footer-monogram" aria-label="Back to top">C</button>
-      <div>
-        <p>With love, from the</p>
-        <strong>Birgen Family</strong>
-      </div>
-      <p className="footer-wish">Happy Birthday, Cynthia ♡</p>
-    </footer>
-  )
-}
+return (
 
+C
+With love, from the
+Birgen Family
+Happy Birthday, Cynthia ♡
+)
+}
 function App() {
   const [entered, setEntered] = useState(false)
-
   if (!entered) {
     return <CandleScene onEnter={() => setEntered(true)} />
   }
   return <CelebrationPage onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
 }
-
 export default App
