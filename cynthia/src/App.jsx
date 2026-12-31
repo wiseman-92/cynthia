@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import './App.css'
 
-const photoAlbumUrl = 'https://google.com'
-const astonishAudioUrl = 'https://google.com'
+const photoAlbumUrl = 'https://drive.google.com/drive/folders/1FveDa3xfkgkC24PVEVULWO90DcCwwsjE?usp=drive_link'
+const astonishAudioUrl = 'https://drive.google.com/drive/folders/1FveDa3xfkgkC24PVEVULWO90DcCwwsjE?usp=drive_link'
 
 const familyWishes = [
   {
